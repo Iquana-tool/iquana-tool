@@ -362,7 +362,7 @@ start_service() {
             # BROWSER=none stops react-scripts from trying to open a browser on
             # a headless machine; PORT is how it picks its listen port.
             run_bg frontend "$IQUANA_ROOT" \
-                "export PORT=$FRONTEND_PORT BROWSER=none; cd '$IQUANA_ROOT/frontend-react' && bun run dev"
+                "export PORT=$FRONTEND_PORT BROWSER=none; cd '$IQUANA_ROOT/frontend-react' && bun run dev --host ${FRONTEND_BIND:-127.0.0.1}"
             wait_for_port "$FRONTEND_PORT" frontend 180 && ok "frontend ready on http://${IQUANA_HOST}:$FRONTEND_PORT"
             ;;
         *)
